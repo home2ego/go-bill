@@ -3,19 +3,19 @@ package main
 import "fmt"
 
 type bill struct {
-	name string
+	name  string
 	items map[string]float64
-	tip float64
+	tip   float64
 }
 
 func newBill(name string) bill {
 	b := bill{
-		name: name,
+		name:  name,
 		items: map[string]float64{},
-		tip: 0,
+		tip:   0,
 	}
 
-	return  b
+	return b
 }
 
 func (b *bill) format() string {
@@ -24,7 +24,7 @@ func (b *bill) format() string {
 
 	// add items
 	for k, v := range b.items {
-		fs += fmt.Sprintf("%-25v ...€%v\n", k + ":", v)
+		fs += fmt.Sprintf("%-25v ...€%v\n", k+":", v)
 		total += v
 	}
 
@@ -32,9 +32,9 @@ func (b *bill) format() string {
 	fs += fmt.Sprintf("%-25v ...€%.2f\n", "tip:", b.tip)
 
 	// add total
-	fs += fmt.Sprintf("%-25v ...€%.2f\n", "total:", total + b.tip)
+	fs += fmt.Sprintf("%-25v ...€%.2f\n", "total:", total+b.tip)
 
-	return  fs
+	return fs
 }
 
 func (b *bill) addItem(name string, price float64) {
