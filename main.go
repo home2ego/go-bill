@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -36,13 +37,31 @@ func promtOptions(b bill) {
 		name, _ := getInput("Item name: ", reader)
 		price, _ := getInput("Item price: ", reader)
 
-		fmt.Println(name, price)
+		p, err := strconv.ParseFloat(price, 64)
+		if err != nil {
+			fmt.Println("The price must be a number")
+			promtOptions(b)
+		}
+
+		b.addItem(name, p)
+
+		fmt.Println("Item added -", name, price)
+		promtOptions(b)
 	case "s":
-		fmt.Printf("You chose %q\n", "s")
+		fmt.Println("You chose to save the bill", b)
 	case "t":
 		tip, _ := getInput("Enter tip amount (€): ", reader)
 
-		fmt.Println(tip)
+		t, err := strconv.ParseFloat(tip, 64)
+		if err != nil {
+			fmt.Println("The tip must be a number")
+			promtOptions(b)
+		}
+
+		b.updateTip(t)
+
+		fmt.Println("Tip added -", tip)
+		promtOptions(b)
 	default:
 		fmt.Println("Not a valid option...")
 		promtOptions(b)
