@@ -48,7 +48,8 @@ func promtOptions(b bill) {
 		fmt.Println("Item added -", name, price)
 		promtOptions(b)
 	case "s":
-		fmt.Println("You chose to save the bill", b)
+		b.save()
+		fmt.Println("You chose to save the file -", b.name)
 	case "t":
 		tip, _ := getInput("Enter tip amount (€): ", reader)
 
